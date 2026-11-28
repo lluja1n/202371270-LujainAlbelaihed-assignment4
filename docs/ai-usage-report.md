@@ -76,7 +76,7 @@ I declare that this report and the attached evidence document all of my AI use i
 
 **Student Signature:**
 
-![Student Signature](../assets/signature.png)
+![Student Signature](../assets/Signature.png)
 
 ## 7. AI Evidence
 
