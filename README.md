@@ -1,4 +1,4 @@
-# Personal Portfolio Website — Assignment 3
+# Personal Portfolio Website — Assignment 4
 
 **SWE 363 — Web Engineering and Development**
 
@@ -6,14 +6,16 @@
 
 This project is a responsive and interactive personal portfolio website developed using HTML, CSS, and JavaScript.
 
-Assignment 3 builds upon Assignments 1 and 2 by introducing external API integration, advanced project filtering and sorting, state management, and performance improvements.
+Assignment 4 builds upon Assignments 1, 2, and 3 by improving the website's design, accessibility, and responsiveness, adding an interactive Terminal Mode, and deploying the application using GitHub Pages.
 
 The portfolio showcases my background, programming skills, academic projects, and public GitHub repositories.
+
+**Live Website:** [View Portfolio](https://lluja1n.github.io/202371270-LujainAlbelaihed-assignment4/)
 
 ## 2. Features
 
 ### About Me
-Introduces my background as a Computer Science student and my interest in software development.
+Introduces my background as a Computer Science student and my interest in technology and software development.
 
 ### Skills
 Displays my programming languages, including HTML, CSS, JavaScript, Java, Python, and SQL.
@@ -29,7 +31,7 @@ Each project includes an image, title, description, and category.
 ### Project Filtering and Sorting
 Visitors can filter projects by All, Software, or Hardware.
 
-Projects can also be sorted alphabetically using Default Order, A–Z, or Z–A.
+Projects can also be sorted using Default Order, A–Z, or Z–A.
 
 Both features work together, and the selected filter remains highlighted.
 
@@ -39,6 +41,26 @@ The website uses the GitHub REST API to retrieve and display my public repositor
 Each repository card displays its name, description (if available), and a link to GitHub.
 
 The application handles loading, empty results, and API errors.
+
+### Interactive Terminal Mode
+A terminal icon in the header opens a simulated command-line interface.
+
+Visitors can type commands to explore the portfolio.
+
+Supported commands include:
+- `help` — Display available commands.
+- `about` — Display my introduction.
+- `ls` — List portfolio sections.
+- `ls projects` — List my projects.
+- `ls skills` — Display my programming skills.
+- `github` — Display my GitHub profile.
+- `contact` — Display contact instructions.
+- `clear` — Clear terminal output.
+- `exit` — Close the terminal.
+
+The terminal also supports unknown-command feedback and keyboard interactions.
+
+All commands are simulated using JavaScript and do not execute system commands.
 
 ### State Management
 The website uses `localStorage` to remember:
@@ -59,32 +81,43 @@ A small moon/sun icon allows visitors to switch between light and dark mode.
 ### Responsive Design
 The layout adjusts to different screen sizes using CSS Flexbox, Grid, and media queries.
 
+The project cards and GitHub repository cards use consistent spacing and alignment.
+
+### Accessibility
+Accessibility improvements include:
+- Keyboard focus indicators.
+- Accessible button labels.
+- Semantic navigation elements.
+- Terminal keyboard interactions.
+- Support for reduced-motion preferences.
+
 ### Performance Optimization
 Performance improvements include:
 - Lazy loading of project images.
 - Asynchronous image decoding.
 - Deferred JavaScript loading.
 - Efficient rendering of GitHub repository cards.
-- Support for reduced-motion preferences.
+- Reduced-motion support.
 
-The website achieved a Lighthouse Performance score of 100 in a local mobile test.
+A previous local Lighthouse mobile performance test returned a score of 100 during Assignment 3.
 
 ## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | HTML5 | Website structure and content |
-| CSS3 | Styling and responsive layout |
+| CSS3 | Styling, responsive layout, and terminal design |
 | JavaScript | Interactive features and application logic |
 | GitHub REST API | Fetching public repositories |
 | localStorage | Saving user preferences |
 | Git and GitHub | Version control |
+| GitHub Pages | Website deployment |
 | Lighthouse | Performance testing |
 
 ## 4. Project Structure
 
 ```text
-202371270-LujainAlbelaihed-assignment3/
+202371270-LujainAlbelaihed-assignment4/
 ├── index.html
 ├── README.md
 ├── css/
@@ -101,6 +134,12 @@ The website achieved a Lighthouse Performance score of 100 in a local mobile tes
 
 ## 5. How to Run
 
+### Online
+Open the deployed website:
+
+https://lluja1n.github.io/202371270-LujainAlbelaihed-assignment4/
+
+### Locally
 1. Clone or download the repository.
 2. Open the project folder in Visual Studio Code.
 3. Install the Live Server extension if needed.
@@ -117,17 +156,24 @@ An internet connection is needed to retrieve GitHub repository data.
 - Filter projects using the category buttons.
 - Sort projects using the dropdown menu.
 - Switch themes using the moon/sun icon.
+- Click the terminal icon (`>_`) to open Terminal Mode.
+- Type `help` to explore the terminal commands.
+- Type `exit` or use the close button to leave Terminal Mode.
 - Explore public repositories through their GitHub links.
 - Enter contact form information to test validation.
 - Use the Back to Top button to return to the page header.
 
 ## 7. Testing
 
-The website was developed and tested locally using Chrome and Live Server.
+The website was developed locally using Chrome and Live Server.
 
-Functionality checks include project filtering, sorting, saved preferences, theme switching, form validation, and GitHub API integration.
+Functional testing during development included project filtering, sorting, saved preferences, theme switching, GitHub API integration, and Terminal Mode commands.
 
-A Lighthouse mobile performance test returned a score of 100.
+The Terminal Mode was also checked in light and dark mode, and its input styling was adjusted.
+
+A Lighthouse mobile performance test during Assignment 3 returned a score of 100.
+
+The application was subsequently deployed using GitHub Pages.
 
 ## 8. Limitations
 
@@ -135,10 +181,11 @@ A Lighthouse mobile performance test returned a score of 100.
 - GitHub API availability depends on network access and API rate limits.
 - Only public GitHub repositories are displayed.
 - User preferences are stored locally in the browser.
+- Terminal Mode is simulated and does not execute actual system commands.
 
 ## 9. AI Usage
 
-ChatGPT (GPT-6) was used to assist with code development, explanations, debugging, styling suggestions, and documentation.
+ChatGPT (GPT-6) was used to assist with code development, explanations, debugging, design improvements, and documentation.
 
 AI-generated suggestions were reviewed and adapted to the existing portfolio design.
 
@@ -148,4 +195,4 @@ Detailed AI usage information is provided in `docs/ai-usage-report.md`.
 
 **Lujain Albelaihed**  
 Student ID: 202371270  
-Course: SWE 363
+Course: SWE 363 — Web Engineering and Development
