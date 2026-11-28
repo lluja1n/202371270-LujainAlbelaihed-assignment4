@@ -205,3 +205,147 @@ async function loadGitHubRepos() {
 }
 
 loadGitHubRepos();
+
+
+/* Interactive Terminal Mode */
+const terminalToggle = document.getElementById("terminal-toggle");
+const terminalOverlay = document.getElementById("terminal-overlay");
+const terminalClose = document.getElementById("terminal-close");
+const terminalForm = document.getElementById("terminal-form");
+const terminalInput = document.getElementById("terminal-input");
+const terminalOutput = document.getElementById("terminal-output");
+
+let previousFocus = null;
+
+function openTerminal() {
+    previousFocus = document.activeElement;
+    terminalOverlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    terminalInput.focus();
+}
+
+function closeTerminal() {
+    terminalOverlay.hidden = true;
+    document.body.style.overflow = "";
+    previousFocus?.focus();
+}
+
+function printTerminal(message, className = "") {
+    const line = document.createElement("p");
+    line.textContent = message;
+
+    if (className) {
+        line.className = className;
+    }
+
+    terminalOutput.appendChild(line);
+    line.scrollIntoView({ block: "nearest" });
+}
+
+function runTerminalCommand(command) {
+    const input = command.trim().toLowerCase();
+
+    if (input === "clear") {
+        terminalOutput.replaceChildren();
+        return;
+    }
+
+    if (input === "exit") {
+        closeTerminal();
+        return;
+    }
+
+    if (input === "help") {
+        printTerminal(
+            "Available commands:\n" +
+            "help         Show available commands\n" +
+            "about        About me\n" +
+            "ls           List portfolio sections\n" +
+            "ls projects  List my projects\n" +
+            "ls skills    List my skills\n" +
+            "github       My GitHub profile\n" +
+            "contact      Contact information\n" +
+            "clear        Clear terminal\n" +
+            "exit         Close terminal"
+        );
+    } else if (input === "about") {
+        printTerminal(
+            "I'm Lujain, a Computer Science student interested in " +
+            "technology and software development."
+        );
+    } else if (input === "ls") {
+        printTerminal(
+            "about/\nskills/\nprojects/\ngithub/\ncontact/"
+        );
+    } else if (input === "ls projects") {
+        printTerminal(
+            "Smart Mailbox\n" +
+            "Digital Traffic Light System\n" +
+            "E-Waste Management System"
+        );
+    } else if (input === "ls skills") {
+        printTerminal(
+            "HTML  CSS  JavaScript  Java  Python  SQL"
+        );
+    } else if (input === "github") {
+        printTerminal("GitHub: https://github.com/lluja1n");
+    } else if (input === "contact") {
+        printTerminal(
+            "Visit the Contact Me section to send a message."
+        );
+    } else if (input === "") {
+        return;
+    } else {
+        printTerminal(
+            "Command not found: " + input +
+            "\nType 'help' to see available commands."
+        );
+    }
+}
+
+terminalToggle.addEventListener("click", openTerminal);
+terminalClose.addEventListener("click", closeTerminal);
+
+terminalOverlay.addEventListener("click", function (event) {
+    if (event.target === terminalOverlay) {
+        closeTerminal();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (terminalOverlay.hidden) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        closeTerminal();
+    }
+
+    // Keep keyboard focus inside the terminal dialog.
+    if (event.key === "Tab") {
+        const focusable = [terminalClose, terminalInput];
+        const first = focusable[0];
+        const last = focusable[1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+});
+
+terminalForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const command = terminalInput.value.trim();
+
+    if (command !== "") {
+        printTerminal("visitor@portfolio:~$ " + command);
+        runTerminalCommand(command);
+    }
+
+    terminalInput.value = "";
+});
