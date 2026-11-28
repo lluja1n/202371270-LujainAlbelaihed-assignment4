@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lujain's Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Lujain Albelaihed</h1>
+        <p>Computer Science Student</p>
+
+        <nav>
+            <a href="#about">About Me</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button id="theme-toggle" type="button"
+                aria-label="Switch to dark mode"
+                title="Switch to dark mode">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About Me</h2>
+
+            <p>
+                Hello! I'm Lujain, a Computer Science student interested in
+                technology and software development. I enjoy learning new skills
+                and building projects that transform my ideas into reality.
+            </p>
+
+            <p>Turning ideas into solutions using code.</p>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <h3>Programming Languages:</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Java</li>
+                <li>Python</li>
+                <li>SQL</li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="project-filters">
+                <button type="button" data-filter="all">All</button>
+                <button type="button" data-filter="software">Software</button>
+                <button type="button" data-filter="hardware">Hardware</button>
+            </div>
+
+            <div class="project-sorting">
+                <label for="sort-projects">Sort Projects:</label>
+                <select id="sort-projects">
+                    <option value="default">Default Order</option>
+                    <option value="az">Name (A-Z)</option>
+                    <option value="za">Name (Z-A)</option>
+                </select>
+            </div>
+
+            <div class="project" data-category="hardware">
+                <h3>Smart Mailbox</h3>
+
+                <img src="assets/images/smart-mailbox.jpg"
+                     alt="Smart Mailbox Project"
+                     loading="lazy"
+                     decoding="async">
+
+                <p>
+                    A smart mailbox system designed to make package deliveries
+                    more secure and convenient. The system allows users to track
+                    deliveries, receive notifications, and manage their smart mailbox.
+                </p>
+            </div>
+
+            <div class="project" data-category="hardware">
+                <h3>Digital Traffic Light System</h3>
+
+                <img src="assets/images/traffic-light.gif"
+                     alt="Digital Traffic Light System Project"
+                     loading="lazy"
+                     decoding="async">
+
+                <p>
+                    A digital traffic light controller designed using Verilog.
+                    The system controls traffic and pedestrian signals using
+                    different timed states.
+                </p>
+            </div>
+
+            <div class="project" data-category="software hardware">
+                <h3>E-Waste Management System</h3>
+
+                <img src="assets/images/e-waste.jpeg"
+                     alt="E-Waste Management System Project"
+                     loading="lazy"
+                     decoding="async">
+
+                <p>
+                    A smart e-waste management solution that integrates basic sensors
+                    with a website to improve electronic waste collection in Saudi Arabia.
+                    The system helps monitor collection bins and provides users with
+                    recycling information and disposal locations.
+                </p>
+            </div>
+        </section>
+
+        <section id="github-projects">
+            <h2>My GitHub Repositories</h2>
+            <p>Explore my public projects on GitHub.</p>
+
+            <div id="github-repos"></div>
+            <p id="github-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Me</h2>
+
+            <form id="contact-form" novalidate>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name">
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message"></textarea>
+
+                <button type="submit">Send Message</button>
+
+                <p id="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <button id="back-to-top">Back to Top</button>
+
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>
